@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card glass form-card" data-tilt>
+  <h2>Create Account</h2>
+  <form method="post" autocomplete="off">
+    <label>Full Name</label>
+    <input name="name" type="text" required>
+    <label>Email</label>
+    <input name="email" type="email" required>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <button class="btn primary" type="submit">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}

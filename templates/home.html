@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card glass" data-tilt>
+  <h2>Welcome to the Complaint Management System</h2>
+  <p>File complaints in seconds, track them in real time, and get faster resolutions.</p>
+  {% if not current_user.is_authenticated %}
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">I already have an account</a>
+    </div>
+  {% else %}
+    <a class="btn primary" href="{{ url_for('dashboard' if current_user.role!='admin' else 'admin_dashboard') }}">Go to Dashboard</a>
+  {% endif %}
+</section>
+{% endblock %}

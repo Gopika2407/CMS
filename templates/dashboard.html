@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-head">
+  <h2>Your Complaints</h2>
+  <a class="btn success" href="{{ url_for('new_complaint') }}">+ New Complaint</a>
+</div>
+
+{% if complaints %}
+<div class="grid">
+  {% for c in complaints %}
+  <div class="card complaint" data-tilt>
+    <div class="card-head">
+      <h3>{{ c.title }}</h3>
+      <span class="badge {{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span>
+    </div>
+    <p class="desc">{{ c.description }}</p>
+    <div class="meta">
+      <small>#{{ c.id }}</small>
+      <small>{{ c.created_at.strftime("%d %b %Y, %I:%M %p") }}</small>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card glass" data-tilt>
+  <p>You haven’t filed any complaints yet.</p>
+  <a class="btn success" href="{{ url_for('new_complaint') }}">File your first complaint</a>
+</div>
+{% endif %}
+{% endblock %}

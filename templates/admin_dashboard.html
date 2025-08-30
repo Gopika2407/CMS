@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Complaints</h2>
+
+<div class="card glass table-wrap" data-tilt>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Created</th>
+        <th>Status</th>
+        <th class="right">Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in complaints %}
+      <tr>
+        <td>#{{ c.id }}</td>
+        <td>
+          <div class="user-col">
+            <div class="avatar">{{ (c.user.name or 'U')[:1] }}</div>
+            <div>
+              <div class="u-name">{{ c.user.name or 'User' }}</div>
+              <small class="muted">{{ c.user.email }}</small>
+            </div>
+          </div>
+        </td>
+        <td class="bold">{{ c.title }}</td>
+        <td class="muted ellipsis">{{ c.description }}</td>
+        <td>
+            {% if c.created_at %}
+                {{ c.created_at.strftime("%Y-%m-%d %H:%M") }}
+            {% else %}
+                Not Available
+            {% endif %}
+            </td>
+            
+        <td><span class="badge {{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span></td>
+        <td class="right">
+          <div class="btn-group">
+            <a class="btn pill warn" href="{{ url_for('update_complaint', complaint_id=c.id, status='Pending') }}">Pending</a>
+            <a class="btn pill info" href="{{ url_for('update_complaint', complaint_id=c.id, status='In Progress') }}">In Progress</a>
+            <a class="btn pill ok" href="{{ url_for('update_complaint', complaint_id=c.id, status='Resolved') }}">Resolved</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+</div>
+
+
+
+{% endblock %}

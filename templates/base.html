@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "Complaint Management" }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="cube3d">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h2>CMS</h2>
+    </div>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      {% if current_user.is_authenticated %}
+        {% if current_user.role == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        {% else %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('new_complaint') }}">New Complaint</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+    <footer>© {{ 2025 }} CMS</footer>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <h1>{{ title or "Complaint Management" }}</h1>
+      {% if current_user.is_authenticated %}
+        <div class="user-chip">
+          <span class="dot"></span>
+          <div class="chip-text">
+            <b>{{ current_user.name or "User" }}</b>
+            <small>{{ current_user.role|capitalize }}</small>
+          </div>
+        </div>
+      {% endif %}
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

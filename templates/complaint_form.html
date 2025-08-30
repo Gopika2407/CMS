@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card glass form-card" data-tilt>
+  <h2>New Complaint</h2>
+  <form method="post">
+    <label>Title</label>
+    <input name="title" type="text" placeholder="Short summary" required>
+    <label>Description</label>
+    <textarea name="description" rows="5" placeholder="Explain the issue..." required></textarea>
+    <button class="btn success" type="submit">Submit</button>
+  </form>
+</div>
+{% endblock %}
