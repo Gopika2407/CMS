@@ -1,0 +1,38 @@
+Step 1: Activate your virtual environment
+
+In VS Code terminal (you already have (venv) showing, so you’re inside it). If not, activate it again:
+
+venv\Scripts\activate
+
+🔹 Step 2: Generate requirements.txt
+
+Run this command:
+
+pip freeze > requirements.txt
+
+
+👉 This will create a file called requirements.txt in your project folder with a list of all installed packages and their versions, for example:
+
+Flask==3.0.3
+Werkzeug==3.0.2
+click==8.1.7
+...
+
+🔹 Step 3: Commit it to Git
+
+Now add and push it to GitHub:
+
+git add requirements.txt
+git commit -m "Add requirements.txt"
+git push origin main
+
+🔹 Step 4: Recreate environment (for others or on a new PC)
+
+When someone clones your project, they’ll run:
+
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+
+✅ That will install all the same dependencies without needing your venv/ folder.
